@@ -11,16 +11,16 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Undangan Pernikahan Sasa & Adjie">
 <meta property="og:description" content="Dengan penuh kebahagiaan, kami mengundang Anda untuk hadir di hari pernikahan Sasa & Adjie, 29 Desember 2026.">
-<meta property="og:image" content="https://weddingsasaadjie.vercel.app/image.jpg">
+<meta property="og:image" content="https://undangan-sasa-adjie.vercel.app/image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:url" content="https://weddingsasaadjie.vercel.app/">
+<meta property="og:url" content="https://undangan-sasa-adjie.vercel.app/">
 
 <!-- WHATSAPP / SOCIAL MEDIA -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Undangan Pernikahan Sasa & Adjie">
 <meta name="twitter:description" content="Undangan pernikahan Sasa & Adjie, 29 Desember 2026.">
-<meta name="twitter:image" content="https://weddingsasaadjie.vercel.app/image.jpg">
+<meta name="twitter:image" content="https://undangan-sasa-adjie.vercel.app/image.jpg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Great+Vibes&family=Mrs+Saint+Delafield&family=Poppins:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&family=Work+Sans:wght@400;500;600&display=swap">
 <style>
 /* Layout: single mobile column (max 480px) centred on desktop; full-screen cover, floating pill nav, stacked sections on marble. */
@@ -194,17 +194,6 @@ body:not(.opened) .wrap{box-shadow:none;background:var(--navy)}
 .acc button{background:var(--navy-d);color:#fff;border:0;border-radius:6px;padding:7px 12px;font:600 11px var(--f-body);cursor:pointer}
 .close{display:block;margin:6px auto 0;background:none;border:0;color:#555;font:500 12px var(--f-body);cursor:pointer;padding:8px 14px}
 
-#gift{text-align:center;padding:30px 28px 34px;background:#fff}
-#gift h2{font:300 28px/1.1 var(--f-head);text-transform:uppercase;letter-spacing:-.01em;color:#444;margin:10px 0 12px}
-#gift p{font-size:13px;line-height:1.7;color:#333;margin:0 auto 6px;max-width:340px}
-#gift .btn-navy{font-size:13px;padding:11px 24px;border-radius:8px;margin-top:14px}
-.modal{position:fixed;inset:0;z-index:200;background:rgba(15,25,50,.55);display:flex;align-items:flex-end;justify-content:center;padding:0}
-.modal[hidden]{display:none}
-.modal .sheet{width:min(480px,100%);background:#fff;border-radius:18px 18px 0 0;padding:22px 20px 18px;max-height:86vh;overflow:auto;animation:sheetUp .35s cubic-bezier(.2,.8,.3,1)}
-.modal h3{margin:0 0 4px;text-align:center;font:600 18px var(--f-head);color:#2f4875}
-.modal .sub{margin:0 0 16px;text-align:center;font-size:12px;color:#667}
-.acc .bank{display:block;font:600 13px var(--f-body);color:#2f4875}
-@keyframes sheetUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
 /* ---------- ucapan ---------- */
 #rsvp{padding-bottom:20px;background:#fff}
 .uc-h{position:relative;text-align:center;margin:26px 0 0;padding-top:16px}
@@ -392,23 +381,6 @@ body.pre #home .txt>*{opacity:0;transform:translateY(70px)}
     </div>
   </section>
 
-  </div>
-
-  <!-- AMPLOP DIGITAL -->
-  <section id="gift">
-    <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#2f4875" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto"><rect x="3" y="8" width="18" height="13" rx="1.5"/><path d="M3 12h18M12 8v13M12 8C10 4 6 4 6.500 6.500 7 8 12 8 12 8Zm0 0c2-4 6-4 5.500-1.500C17 8 12 8 12 8Z"/></svg>
-    <h2>Amplop Digital</h2>
-    <p>Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Namun jika Anda ingin memberikan tanda kasih, dapat melalui amplop digital di bawah ini.</p>
-    <button class="btn-navy" id="giftBtn" type="button">Kirim Hadiah</button>
-  </section>
-
-  <div class="modal" id="modal" hidden>
-    <div class="sheet" role="dialog" aria-modal="true" aria-label="Amplop Digital">
-      <h3>Amplop Digital</h3>
-      <p class="sub">Ketuk "Salin" untuk menyalin nomor rekening</p>
-      <div id="accList"></div>
-      <button class="close" id="modalClose" type="button">Tutup</button>
-    </div>
   </div>
 
   <!-- UCAPAN -->
@@ -609,28 +581,6 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches) document.body.classL
   btn.addEventListener('click',()=> playing?stop():start());
   $('#openBtn').addEventListener('click',()=> setTimeout(start,50));
   document.addEventListener('visibilitychange',()=>{ if(document.hidden && playing){ stop(); btn.dataset.auto='1'; } else if(!document.hidden && btn.dataset.auto){ delete btn.dataset.auto; start(); } });
-})();
-
-/* ===== amplop digital ===== */
-(function(){
-  const ACC=[
-    {bank:'Mandiri', no:'700012156167', name:'Gading Adjie'}
-  ];
-  const list=$('#accList'), modal=$('#modal');
-  ACC.forEach(a=>{
-    const d=document.createElement('div'); d.className='acc';
-    d.innerHTML='<div><span class="bank">'+a.bank+'</span><b>'+a.no+'</b><small>a.n. '+a.name+'</small></div><button type="button">Salin</button>';
-    d.querySelector('button').addEventListener('click',e=>{
-      const b=e.currentTarget, done=()=>{ b.textContent='Tersalin'; setTimeout(()=>b.textContent='Salin',1600); };
-      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(a.no).then(done,done); }
-      else{ const t=document.createElement('textarea'); t.value=a.no; document.body.appendChild(t); t.select(); try{document.execCommand('copy');}catch(_){} t.remove(); done(); }
-    });
-    list.appendChild(d);
-  });
-  $('#giftBtn').addEventListener('click',()=>{ modal.hidden=false; });
-  $('#modalClose').addEventListener('click',()=>{ modal.hidden=true; });
-  modal.addEventListener('click',e=>{ if(e.target===modal) modal.hidden=true; });
-  document.addEventListener('keydown',e=>{ if(e.key==='Escape') modal.hidden=true; });
 })();
 
 /* ===== peta ===== */
